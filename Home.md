@@ -37,9 +37,11 @@ Vervolgens de naam van de tabel
 
 /////////////////////////////////////////////////////////////////////////////////////////////FOSUserBundle//////////////////////////////////////////////////////////////////////////////////////////
 
+
 //Installeer FOSUserBundle//
 composer require friendsofsymfony/user-bundle "~2.0"
 (de fout ``The child node "db_driver" at path "fos_user" must be configured`` zal getoond worden. Deze kan je negeren)
+
 
 //Maak de user class//
 Maak User.php aan in src/entity en zet vervolgens dit er in.
