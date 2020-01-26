@@ -1,81 +1,83 @@
-//////////////////////////////////////////////////////////////////////////Het maken van het project met daarbij een database//////////////////////////////////////////////////////////////////////
+/////////////////Het maken van het project met daarbij een database/////////////////////////////
 
 //Maak het nieuwe project aan//
-composer create-project symfony/website-skeleton (naam van het project) "^4.4"
+* composer create-project symfony/website-skeleton (naam van het project) "^4.4"
 
 //Installeer locale symfony server//
-composer require symfony/web-server-bundle --dev
+* composer require symfony/web-server-bundle --dev
 
 //Maak een controller aan//
-php bin/console make:controller (DefaultController)
+* php bin/console make:controller (DefaultController)
 
 //Maak de default route naar de DefaultController//
-ga naar src/controller/DefaultController.php en pas - @Route("/default", name="default") naar - * @Route("/", name="default")
+* ga naar src/controller/DefaultController.php en pas - @Route("/default", name="default") naar - * @Route("/", name="default")
 
 //(optioneel) zet de bootstrap cdn in templates/base.html.twig tussen het meta blok en de title blok//
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+* <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 
 //Pas de database gegevens aan//
-ga naar .env. Zoek naar DATABASE_URL
-DATABASE_URL=mysql://db_user:db_password@127.0.0.1:3306/db_name pas dit aan naar DATABASE_URL=mysql://root:@127.0.0.1:3306/databaseNaam
-(als je zelf een wachtwoord hebt in gesteld op phpmyadmin moet je die invullen op db_password)
+* ga naar .env. Zoek naar DATABASE_URL
+* DATABASE_URL=mysql://db_user:db_password@127.0.0.1:3306/db_name pas dit aan naar DATABASE_URL=mysql://root:@127.0.0.1:3306/databaseNaam
+* (als je zelf een wachtwoord hebt in gesteld op phpmyadmin moet je die invullen op db_password)
 
 //Maak de database (vergeet dit niet in het engels te doen)//
-php bin/console doctrine:database:create
+* php bin/console doctrine:database:create
 
 //Maak tabelen (vergeet dit niet in het engels te doen en enkelvoudig)//
-php bin/console make:entity
+* php bin/console make:entity
 
 //Run de queries//
-php bin/console doctrine:schema:update --force
+* php bin/console doctrine:schema:update --force
 
 //Maak een crud systeem voor een tabel//
-php bin/console make:crud
-Vervolgens de naam van de tabel		
+* php bin/console make:crud
+* Vervolgens de naam van de tabel		
 
 
 
-/////////////////////////////////////////////////////////////////////////////////////////////FOSUserBundle//////////////////////////////////////////////////////////////////////////////////////////
+////////////////FOSUserBundle////////////////
 
 
 //Installeer FOSUserBundle//
-composer require friendsofsymfony/user-bundle "~2.0"
-(de fout ``The child node "db_driver" at path "fos_user" must be configured`` zal getoond worden. Deze kan je negeren)
+* composer require friendsofsymfony/user-bundle "~2.0"
+* (de fout ``The child node "db_driver" at path "fos_user" must be configured`` zal getoond worden. Deze kan je negeren)
 
 
 //Maak de user class//
-Maak User.php aan in src/entity en zet vervolgens dit er in.
+* Maak User.php aan in src/entity en zet vervolgens dit er in.
 ----------------------------------------------------------------------------
-<?php
+###  <?php
 
-namespace App\Entity;
+###  namespace App\Entity;
 
-use FOS\UserBundle\Model\User as BaseUser;
-use Doctrine\ORM\Mapping as ORM;
+###   use FOS\UserBundle\Model\User as BaseUser;
+###   use Doctrine\ORM\Mapping as ORM;
 
-/**
- * @ORM\Entity
- * @ORM\Table(name="fos_user")
- */
-class User extends BaseUser
-{
-    /**
-     * @ORM\Id
-     * @ORM\Column(type="integer")
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
-    protected $id;
+###  /**
+###    * @ORM\Entity
+###    * @ORM\Table(name="fos_user")
+###    */
+###   class User extends BaseUser
+###   {
+###      /**
+###       * @ORM\Id
+###       * @ORM\Column(type="integer")
+###      * @ORM\GeneratedValue(strategy="AUTO")
+###       */
+###     protected $id;
 
-    public function __construct()
-    {
-        parent::__construct();
-        // your own logic
-    }
-}
+###       public function __construct()
+###      {
+###          parent::__construct();
+###          // your own logic
+###      }
+### }
+***
+
 -----------------------------------------------------------------------------------
 
 //Update beveiliging//
-Ga naar config/packages/security.yaml. Verander vervolgens de code naar dit
+* Ga naar config/packages/security.yaml. Verander vervolgens de code naar dit
 -----------------------------------------------------------------------------------------
 security:
     encoders:
@@ -113,7 +115,7 @@ security:
 --------------------------------------------------------------------------
  
 //Configuratie bestand//
-maak fos_user.yaml aan in config/packages. Zet vervolgens dit er in
+* maak fos_user.yaml aan in config/packages. Zet vervolgens dit er in
 -------------------------------------------
 fos_user:
     db_driver: orm # other valid values are 'mongodb' and 'couchdb'
@@ -125,7 +127,7 @@ fos_user:
 -----------------------------------------
 
 //iets met templating ofzo//
-ga naar config/packages/framework.yaml. Voeg dit toe
+* ga naar config/packages/framework.yaml. Voeg dit toe
 ---------------------------------------------------------
 templating:
         engines: ['twig', 'php']
